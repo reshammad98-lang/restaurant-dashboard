@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <title>Restaurant Sales Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/xlsx/dist/xlsx.full.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  </head>
+  <body>
+    <div class="dashboard">
+      <header><h1>Restaurant Sales Dashboard</h1></header>
+      <section class="controls">
+        <input type="file" id="file-input" accept=".xlsx, .csv">
+        <select id="filter-year"><option value="All">All Years</option></select>
+        <select id="filter-month"><option value="All">All Months</option></select>
+        <select id="filter-city"><option value="All">All Cities</option></select>
+      </section>
+      <section class="summaries">
+        <div class="card">Transactions: <span id="summary-transactions">0</span></div>
+        <div class="card">Qty Sold: <span id="summary-qty">0</span></div>
+        <div class="card">Revenue: <span id="summary-revenue">$0</span></div>
+        <div class="card">Profit: <span id="summary-profit">$0</span></div>
+      </section>
+      <section class="charts-grid">
+        <canvas id="chart-monthly-revenue"></canvas>
+        <canvas id="chart-category-transactions"></canvas>
+        <canvas id="chart-city-revenue"></canvas>
+        <canvas id="chart-weekday-transactions"></canvas>
+      </section>
+      <section class="export-buttons">
+        <button id="btn-export-csv">Export Data CSV</button>
+        <button id="btn-export-pdf">Export Dashboard PDF</button>
+      </section>
+      <section class="data-table">
+        <table id="table-data"></table>
+      </section>
+    </div>
+    <script src="script.js"></script>
+  </body>
+</html>
